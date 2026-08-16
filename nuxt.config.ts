@@ -26,9 +26,14 @@ export default defineNuxtConfig({
     disqus: {
         shortname: process.env.NUXT_PUBLIC_DISQUS_SHORTNAME,
     },
-    // image: {
-    //     domains: ['www.notion.so']
-    // },
+    image: {
+        // Notion image URLs are resolved to their original file URL by
+        // UiLazyOptImg before being passed to Nuxt Image
+        domains: [
+            's3-us-west-2.amazonaws.com',
+            'prod-files-secure.notion-static.com',
+        ],
+    },
     routeRules: {
         '/': { prerender: true },
         '/about': { prerender: true },
